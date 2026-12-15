@@ -2,7 +2,7 @@
 alias l='ls -1F'
 alias lc='ls -1F --color=auto'
 alias ll='ls -lhp'
-alias la='ls -Ap1'
+alias la='ls -ApF1'
 #alias l.='ls -dF1 .[a-zA-Z0-9_]*'
 alias l.='ls -dF1 .*'
 alias lsd='ls -d1 */'
@@ -45,7 +45,7 @@ alias ps?='_ps_tmp_=`ps aux` && echo "$_ps_tmp_" | grep -i'
 alias getdate='date +%m%d%H%M%Y'
 alias utf2win='iconv -f utf-8 -t cp1251'
 alias win2utf='iconv -f cp1251 -t utf-8'
-alias myip='curl ifconfig.me'
+alias myip='echo $(curl -4 ifconfig.me 2>/dev/null) && echo $(curl -6 ifconfig.me 2>/dev/null)'
 alias html2md="python3 -c 'import markdownify; import sys; html=sys.stdin.read(); print(markdownify.markdownify(html, heading_style=\"ATX\"))'"
 alias youtube-dl='youtube-dl --write-description'
 
@@ -64,6 +64,7 @@ if [[ ${OSTYPE,,} =~ darwin ]]; then
   alias nproc='sysctl -n hw.ncpu'
   [[ -x $(which gfind) ]] && alias find=gfind
   [[ -x $(which gsed) ]] && alias sed=gsed
+  [[ -x $(which gmake) ]] && alias make=gmake
 fi
 
 # Linux
@@ -71,16 +72,10 @@ if [[ ${OSTYPE,,} =~ linux ]]; then
 	alias emacs='emacs -nw'
 fi
 
-alias dump_ast='g++ -c -fdump-tree-original-raw'
-
-if [[ -z $DOCKER ]]; then
+if [[ ! -f /.dockerenv ]]; then
   alias dcrun='docker run --rm -it -u $(id -u):$(id -g) -v"$HOME":"$HOME":ro -v"$PWD":"$PWD"  -w"$PWD" -e DOCKER=1'
   alias dr=docker_run
 fi
-
-
-#alias ssh-p='ssh -F ~/.ssh/config_pola'
-#alias scp-p='scp -F ~/.ssh/config_pola'
 
 alias dotfiles="git --git-dir=\"$HOME\"/.dotfiles/ --work-tree=\"$HOME\""
 
